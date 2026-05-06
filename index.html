@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camila Ianareli | Portfólio</title>
+    <!-- Fontes originais: Lora e Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ouro: #D4AF37; /* Tom de ouro original */
+            --areia: #F5F5DC; /* Tom de areia original */
+            --texto: #1a1a1a;
+            --branco: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--branco); 
+            color: var(--texto); 
+        }
+
+        h1, h2, h3 { font-family: 'Lora', serif; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Estilo do Layout Original (Mantido) */
+        header { padding: 100px 0 50px; background-color: var(--areia); border-bottom: 2px solid var(--ouro); }
+        .hero h1 { font-size: 3rem; color: var(--texto); }
+        .hero p { font-size: 1.2rem; color: var(--ouro); margin-top: 10px; }
+
+        /* --- NOVO: Carrossel de Logos (Automático e Infinito) --- */
+        .logo-slider {
+            padding: 40px 0;
+            background: var(--branco);
+            overflow: hidden;
+            border-bottom: 1px solid #eee;
+        }
+        .logo-track {
+            display: flex;
+            width: calc(200px * 20); /* Espaço para as logos duplicadas */
+            animation: scrollLogos 30s linear infinite;
+        }
+        .logo-track span {
+            width: 200px;
+            text-align: center;
+            font-family: 'Lora', serif;
+            font-weight: bold;
+            color: #999;
+            font-size: 1.1rem;
+        }
+        @keyframes scrollLogos {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-200px * 10)); }
+        }
+
+        /* --- Estilo Base dos Carrosséis (Recomendações e Conteúdos) --- */
+        .carousel-wrapper {
+            position: relative;
+            overflow: hidden;
+            margin: 40px 0;
+        }
+        .carousel-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            gap: 20px;
+        }
+        
+        /* Recomendações */
+        .rec-card {
+            min-width: calc(50% - 10px);
+            background: var(--areia);
+            padding: 30px;
+            border-left: 5px solid var(--ouro);
+        }
+
+        /* Conteúdos Unificados (Social Media + Institucional) */
+        .content-card {
+            min-width: calc(33.333% - 14px);
+            background: var(--branco);
+            border: 1px solid var(--ouro);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: var(--ouro); color: white; border: none;
+            width: 35px; height: 35px; cursor: pointer; z-index: 5;
+        }
+        .prev { left: 0; } .next { right: 0; }
+
+        section { padding: 80px 0; }
+        .section-title { margin-bottom: 40px; border-bottom: 1px solid var(--ouro); display: inline-block; }
+
+        footer { background: var(--areia); padding: 60px 0; text-align: center; border-top: 2px solid var(--ouro); }
+
+        @media (max-width: 768px) {
+            .rec-card, .content-card { min-width: 100%; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container hero">
+            <h1>Camila Ianareli</h1>
+            <p>Estratégia de Comunicação & Coordenação de Projetos</p>
+        </div>
+    </header>
+
+    <!-- Carrossel de Logos: Agora lado a lado e infinito -->
+    <div class="logo-slider">
+        <div class="logo-track">
+            <span>MEC</span><span>TCU</span><span>ANS</span><span>ANATEL</span><span>COPASA</span>
+            <span>CEMIG</span><span>MRS LOGÍSTICA</span><span>MAXIBRASIL</span><span>CRO-MG</span><span>FUNPRESP</span>
+            <!-- Logos duplicadas para o efeito infinito -->
+            <span>MEC</span><span>TCU</span><span>ANS</span><span>ANATEL</span><span>COPASA</span>
+            <span>CEMIG</span><span>MRS LOGÍSTICA</span><span>MAXIBRASIL</span><span>CRO-MG</span><span>FUNPRESP</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Recomendações: Transformado em Slider -->
+        <section>
+            <h2 class="section-title">Recomendações</h2>
+            <div class="carousel-wrapper">
+                <button class="nav-btn prev" onclick="moveSlide(-1, 'rec-track')">&#10094;</button>
+                <div class="carousel-container" id="rec-track">
+                    <div class="rec-card">
+                        <p>"Camila possui uma visão sistêmica rara, unindo o olhar criativo do jornalismo à precisão da gestão."</p>
+                        <br><strong>— Referência Profissional 01</strong>
+                    </div>
+                    <div class="rec-card">
+                        <p>"Sua liderança em momentos de crise foi fundamental para a manutenção da nossa reputação."</p>
+                        <br><strong>— Referência Profissional 02</strong>
+                    </div>
+                    <div class="rec-card">
+                        <p>"Profissional extremamente dedicada e focada em resultados reais e mensuráveis."</p>
+                        <br><strong>— Referência Profissional 03</strong>
+                    </div>
+                </div>
+                <button class="nav-btn next" onclick="moveSlide(1, 'rec-track')">&#10095;</button>
+            </div>
+        </section>
+
+        <!-- Conteúdos Institucional e Social Media: Unificados em uma única linha com Slider -->
+        <section>
+            <h2 class="section-title">Conteúdos & Social Media</h2>
+            <div class="carousel-wrapper">
+                <button class="nav-btn prev" onclick="moveSlide(-1, 'content-track')">&#10094;</button>
+                <div class="carousel-container" id="content-track">
+                    <!-- Item Institucional -->
+                    <div class="content-card">
+                        <div>
+                            <small style="color: var(--ouro)">INSTITUCIONAL</small>
+                            <h3 style="margin: 10px 0;">Revista CRO-MG</h3>
+                        </div>
+                        <p>Coordenação editorial e produção de conteúdo para conselhos profissionais.</p>
+                    </div>
+                    <!-- Item Social Media -->
+                    <div class="content-card">
+                        <div>
+                            <small style="color: var(--ouro)">SOCIAL MEDIA</small>
+                            <h3 style="margin: 10px 0;">Estratégia MRS</h3>
+                        </div>
+                        <p>Gestão de redes sociais com foco em engajamento e autoridade de marca.</p>
+                    </div>
+                    <!-- Item Institucional -->
+                    <div class="content-card">
+                        <div>
+                            <small style="color: var(--ouro)">INSTITUCIONAL</small>
+                            <h3 style="margin: 10px 0;">Maxibrasil</h3>
+                        </div>
+                        <p>Planejamento de comunicação interna e externa para o setor de cosméticos.</p>
+                    </div>
+                    <!-- Item Social Media -->
+                    <div class="content-card">
+                        <div>
+                            <small style="color: var(--ouro)">SOCIAL MEDIA</small>
+                            <h3 style="margin: 10px 0;">Marcela Trópia</h3>
+                        </div>
+                        <p>Coordenação de comunicação digital para mandato parlamentar.</p>
+                    </div>
+                </div>
+                <button class="nav-btn next" onclick="moveSlide(1, 'content-track')">&#10095;</button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <h2 style="color: var(--ouro);">Contato</h2>
+            <p style="margin: 20px 0;">camilaicouto@hotmail.com | (31) 99380-1091</p>
+            <p style="font-size: 0.8rem;">&copy; 2026 Camila Ianareli. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para movimentar os carrosséis
+        function moveSlide(direction, trackId) {
+            const track = document.getElementById(trackId);
+            const items = track.children;
+            const itemWidth = items[0].offsetWidth + 20; // Largura + Gap
+            const visibleWidth = track.parentElement.offsetWidth;
+            const maxScroll = track.scrollWidth - visibleWidth;
+            
+            // Pega o valor atual do transform ou inicia em 0
+            let currentTransform = parseInt(track.dataset.pos || 0);
+            
+            currentTransform -= direction * itemWidth;
+
+            // Bloqueio para não passar do início ou do fim
+            if (currentTransform > 0) currentTransform = 0;
+            if (Math.abs(currentTransform) > maxScroll) currentTransform = -maxScroll;
+
+            track.style.transform = `translateX(${currentTransform}px)`;
+            track.dataset.pos = currentTransform;
+        }
+    </script>
+</body>
+</html>
